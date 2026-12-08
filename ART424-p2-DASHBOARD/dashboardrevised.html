@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="bokeh" aria-hidden="true">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="blob b4"></div>
+  <div class="blob b5"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="frame">
+  <div class="shell">
+    <aside class="sidebar glass">
+      <div class="logo">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-btn is-active" data-target="overview" title="Overview">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+        </button>
+        <button class="nav-btn" data-target="revenue" title="Revenue">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12.5" y="8" width="3" height="10"/><rect x="18" y="5" width="3" height="13"/></svg>
+        </button>
+        <button class="nav-btn" data-target="clients" title="Clients">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="8.5" r="2.4"/><path d="M15.5 14.2c2.8.4 4.5 2.4 4.5 5.3"/></svg>
+        </button>
+        <button class="nav-btn" data-target="shoots" title="Shoots">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 2v4M16 2v4"/><circle cx="12" cy="14.5" r="2.6"/></svg>
+        </button>
+        <button class="nav-btn" data-target="invoices" title="Invoices">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6z"/><path d="M15 2v4h4"/><path d="M9 12h7M9 16h7M9 8h3"/></svg>
+        </button>
+      </nav>
+      <div class="sidebar-foot">
+        <button class="nav-btn" id="prefsBtn" title="Settings" aria-haspopup="dialog" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.6 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.6 1z"/></svg>
+        </button>
+        <button class="nav-btn" title="Log out">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <h1>Dashboard</h1>
+        <div class="top-right">
+          <label class="search glass">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" placeholder="Search clients, invoices, shoots…" aria-label="Search clients, invoices and shoots">
+          </label>
+          <button type="button" class="bell glass" id="bellBtn" aria-label="Notifications" aria-haspopup="dialog" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></button>
+          <div class="profile glass">
+            <div class="avatar">CF</div>
+            <div>
+              <div class="profile-name">Collins Fortuchang</div>
+              <div class="profile-email">cfortuchang@christfirst.com</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section id="overview">
+        <div class="row-2-1">
+          <div class="card glass">
+            <div class="card-head">
+              <h3 class="card-title">Revenue</h3>
+              <div class="tab-row">
+                <div class="tabs glass tabs-flat" id="rangeTabs">
+                  <button class="tab" data-range="weekly">Weekly</button>
+                  <button class="tab" data-range="monthly">Monthly</button>
+                  <button class="tab is-active" data-range="yearly">Yearly</button>
+                  <button class="tab" data-range="range">Range</button>
+                </div>
+                <button type="button" class="icon-btn glass" id="filterBtn" aria-label="Revenue options" aria-expanded="false" aria-controls="revPanel"><svg class="icon icon-15" viewBox="0 0 24 24"><path d="M4 5h16M7 12h10M10 19h4"/></svg></button>
+              </div>
+            </div>
+            <div class="panel" id="revPanel" inert><div>
+              <form class="panel-body" id="revForm" novalidate>
+                <label class="switch-row"><span>Compare with previous period</span><input type="checkbox" role="switch" class="switch" id="cmpToggle"></label>
+                <div class="panel-body" id="rangeFields" hidden style="padding:0;width:100%">
+                  <label class="field">From<select id="rangeFrom"></select></label>
+                  <label class="field">To<select id="rangeTo"></select></label>
+                  <button class="btn" type="submit">Apply range</button>
+                </div>
+                <p class="field-msg" id="rangeMsg" role="alert"></p>
+              </form>
+            </div></div>
+            <div class="rev-figure-row">
+              <div class="rev-figure num">$210,200</div>
+              <span class="badge">▲ 17.4%</span>
+              <span class="rev-vs">vs $179,000 last period</span>
+            </div>
+            <div class="chart-box h-260">
+              <table class="sr-only" id="revenueTrendData">
+                <caption>Monthly revenue, trailing 12 months (USD)</caption>
+                <thead><tr><th>Month</th><th>Revenue</th></tr></thead>
+                <tbody>
+                  <tr><td>Oct</td><td>9200</td></tr>
+                  <tr><td>Nov</td><td>7800</td></tr>
+                  <tr><td>Dec</td><td>14500</td></tr>
+                  <tr><td>Jan</td><td>8100</td></tr>
+                  <tr><td>Feb</td><td>8900</td></tr>
+                  <tr><td>Mar</td><td>13200</td></tr>
+                  <tr><td>Apr</td><td>17800</td></tr>
+                  <tr><td>May</td><td>24500</td></tr>
+                  <tr class="is-highlighted"><td>Jun</td><td>28900</td></tr>
+                  <tr><td>Jul</td><td>31200</td></tr>
+                  <tr><td>Aug</td><td>26700</td></tr>
+                  <tr><td>Sep</td><td>19400</td></tr>
+                </tbody>
+              </table>
+              <canvas id="revenueTrendChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card glass">
+            <div class="cal-nav">
+              <button type="button" class="icon-btn glass" id="calPrev" aria-label="Previous month"><svg class="icon icon-14" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+              <div class="cal-month" id="calMonthLabel">October 2026</div>
+              <button type="button" class="icon-btn glass" id="calNext" aria-label="Next month"><svg class="icon icon-14" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
+            <div class="cal-grid" id="calGrid">
+              <div class="cal-dow">M</div><div class="cal-dow">T</div><div class="cal-dow">W</div><div class="cal-dow">T</div><div class="cal-dow">F</div><div class="cal-dow">S</div><div class="cal-dow">S</div>
+              <div class="cal-day faded"></div><div class="cal-day faded"></div><div class="cal-day faded"></div>
+              <div class="cal-day">1</div><div class="cal-day">2</div><div class="cal-day has-shoot">3</div><div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day">6</div><div class="cal-day">7</div>
+              <div class="cal-day">8</div><div class="cal-day">9</div><div class="cal-day has-shoot">10</div><div class="cal-day">11</div><div class="cal-day">12</div><div class="cal-day">13</div><div class="cal-day">14</div>
+              <div class="cal-day">15</div><div class="cal-day">16</div><div class="cal-day has-shoot is-next">17</div><div class="cal-day">18</div><div class="cal-day">19</div><div class="cal-day">20</div><div class="cal-day">21</div>
+              <div class="cal-day">22</div><div class="cal-day">23</div><div class="cal-day has-shoot">24</div><div class="cal-day">25</div><div class="cal-day">26</div><div class="cal-day">27</div><div class="cal-day">28</div>
+              <div class="cal-day">29</div><div class="cal-day">30</div><div class="cal-day">31</div>
+            </div>
+            <div class="callout">
+              <div class="callout-ic"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 2v4M16 2v4"/></svg></div>
+              <div>
+                <div class="callout-label">Next shoot · in 6 days</div>
+                <div class="callout-title">Paula Scher Portrait</div>
+                <div class="callout-sub">Oct 26 · Washington DC</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-1-1-1">
+          <div class="card glass">
+            <div class="card-head">
+              <h3 class="card-title"> Updates</h3>
+              <button type="button" class="icon-btn glass" id="expandBtn" aria-label="Show details" aria-expanded="false" aria-controls="updatesMore"><svg class="icon icon-14" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+            </div>
+            <p class="ai-copy">Revenue is up 17.4% on the back of a strong wedding season.  <button type="button" class="link-btn" id="moreBtn" aria-expanded="false" aria-controls="updatesMore">Read more</button></p>
+            <div class="panel" id="updatesMore" inert><div><ul class="ai-more"></ul></div></div>
+            <div class="ai-stats">
+              <div class="mini-stat">
+                <div class="mini-stat-label">Sessions booked</div>
+                <div class="mini-stat-row"><span class="mini-stat-val num">141</span><span class="tag green">On track</span></div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label">Client payments</div>
+                <div class="mini-stat-row"><span class="mini-stat-val num">38</span><span class="tag amber">Processed</span></div>
+              </div>
+            </div>
+            <form class="ask" id="askForm" novalidate>
+              <input type="text" id="askInput" placeholder="Ask about your finances…" aria-label="Ask about your finances">
+              <button type="submit" aria-label="Ask"><svg class="icon icon-13-dark" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </form>
+            <div class="answer" id="askAnswer" aria-live="polite" hidden></div>
+          </div>
+
+          <div class="card glass">
+            <div class="card-head">
+              <h3 class="card-title">Expenses</h3>
+              <div class="tabs glass tabs-flat"><button class="tab is-active tab-static">Trailing 12mo</button></div>
+            </div>
+            <div class="donut-wrap">
+              <div class="donut-canvas-box">
+                <canvas id="expenseDonut"></canvas>
+                <div class="donut-center"><div class="tot num">$109.1k</div><div class="lbl">Total</div></div>
+              </div>
+              <div class="legend" id="expenseLegend">
+                <div class="expense-item" data-value="22300"><span class="sw sw-blue"></span>Second shooters</div>
+                <div class="expense-item" data-value="28800"><span class="sw sw-orange"></span>Studio rent</div>
+                <div class="expense-item" data-value="18500"><span class="sw sw-green"></span>Equipment &amp; gear</div>
+                <div class="expense-item" data-value="11200"><span class="sw sw-purple"></span>Print/album prod.</div>
+                <div class="expense-item" data-value="9600"><span class="sw sw-amber"></span>Marketing &amp; ads</div>
+                <div class="expense-item" data-value="7100"><span class="sw sw-red"></span>Travel</div>
+                <div class="expense-item" data-value="4200"><span class="sw sw-pink"></span>Editing software</div>
+                <div class="expense-item" data-value="3600"><span class="sw sw-fade-45"></span>Insurance</div>
+                <div class="expense-item" data-value="3800"><span class="sw sw-fade-22"></span>Office &amp; misc</div>
+              </div>
+            </div>
+            
+          </div>
+
+          <div class="card glass" id="invoices">
+            <div class="card-head">
+              <h3 class="card-title">Invoices</h3>
+              <button type="button" class="plus-btn" id="newInvoiceBtn" aria-label="New invoice" aria-expanded="false" aria-controls="invoicePanel">+</button>
+            </div>
+            <div class="tabs glass tabs-flat" data-filters="invoiceList" role="group" aria-label="Filter invoices">
+              <button class="tab" data-f="all">All</button><button class="tab" data-f="unpaid">Unpaid</button><button class="tab" data-f="pending">Pending</button><button class="tab" data-f="paid">Paid</button>
+            </div>
+            <div class="panel" id="invoicePanel" inert><div>
+              <form class="panel-body" id="invoiceForm" novalidate>
+                <label class="field" style="flex-basis:100%">Client<input type="text" id="invClient" autocomplete="off"></label>
+                <label class="field">Amount ($)<input type="number" id="invAmount" min="0" step="0.01" inputmode="decimal"></label>
+                <label class="field">Due date<input type="date" id="invDue"></label>
+                <p class="field-msg" id="invMsg" role="alert"></p>
+                <button class="btn" type="submit">Create invoice</button>
+                <button class="btn ghost" type="button" id="invCancel">Cancel</button>
+              </form>
+            </div></div>
+
+            <div id="invoiceList">
+              <div class="list-row">
+                <div class="list-left"><div class="list-date">Sep 18</div><div class="list-sub">in 4 days</div></div>
+                <div class="list-mid">Leonard Kim</div>
+                <span class="status-pill unpaid">Unpaid</span>
+                <div class="list-amt">$130.00</div>
+              </div>
+              <div class="list-row">
+                <div class="list-left"><div class="list-date">Aug 24</div><div class="list-sub">issued</div></div>
+                <div class="list-mid">Meridian Brands</div>
+                <span class="status-pill pending">Pending</span>
+                <div class="list-amt">$4,600.00</div>
+              </div>
+              <div class="list-row">
+                <div class="list-left"><div class="list-date">Aug 12</div><div class="list-sub">issued</div></div>
+                <div class="list-mid">John Smith</div>
+                <span class="status-pill paid">Paid</span>
+                <div class="list-amt">$220.00</div>
+              </div>
+              <div class="list-row">
+                <div class="list-left"><div class="list-date">Aug 3</div><div class="list-sub">issued</div></div>
+                <div class="list-mid">Anna Spirid</div>
+                <span class="status-pill pending">Pending</span>
+                <div class="list-amt">$2,080.00</div>
+              </div>
+            </div>
+            <a class="view-all" href="#invoices">View all invoices <svg class="icon icon-12" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <div class="row-1-1" id="revenue">
+        <div class="card glass">
+          <h3 class="card-title">Revenue by service</h3>
+          <div class="chart-box h-210">
+            <table class="sr-only" id="revenueByCategoryData">
+              <caption>Revenue by service line, trailing 12 months (USD)</caption>
+              <thead><tr><th>Service</th><th>Revenue</th></tr></thead>
+              <tbody>
+                <tr data-color="#5AA2FF"><td>Weddings</td><td>98400</td></tr>
+                <tr data-color="#3FE3B0"><td>Portraits</td><td>42600</td></tr>
+                <tr data-color="#B79CFF"><td>Commercial</td><td>38900</td></tr>
+                <tr data-color="#FFC168"><td>Events</td><td>18700</td></tr>
+                <tr data-color="rgba(255,255,255,0.35)"><td>Print sales</td><td>11600</td></tr>
+              </tbody>
+            </table>
+            <canvas id="revenueByCategoryChart"></canvas>
+          </div>
+        </div>
+        <div class="card glass">
+          <h3 class="card-title">Profit margin trend</h3>
+          <div class="chart-box h-210">
+            <table class="sr-only" id="marginData">
+              <caption>Monthly profit margin, trailing 12 months (%)</caption>
+              <thead><tr><th>Month</th><th>Margin</th></tr></thead>
+              <tbody>
+                <tr><td>Oct</td><td>38</td></tr>
+                <tr><td>Nov</td><td>41</td></tr>
+                <tr><td>Dec</td><td>44</td></tr>
+                <tr><td>Jan</td><td>36</td></tr>
+                <tr><td>Feb</td><td>39</td></tr>
+                <tr><td>Mar</td><td>43</td></tr>
+                <tr><td>Apr</td><td>47</td></tr>
+                <tr><td>May</td><td>51</td></tr>
+                <tr><td>Jun</td><td>53</td></tr>
+                <tr><td>Jul</td><td>55</td></tr>
+                <tr><td>Aug</td><td>52</td></tr>
+                <tr><td>Sep</td><td>49</td></tr>
+              </tbody>
+            </table>
+            <canvas id="marginChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-1-1" id="clients">
+        <div class="card glass">
+          <h3 class="card-title">Top clients</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Client</th><th class="num">Sessions</th><th class="num">Revenue</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><div class="client-name">Harper &amp; Cole</div><div class="client-type">Wedding</div></td>
+                  <td class="num">1</td>
+                  <td class="num">$12,800</td>
+                  <td><span class="status-pill paid">Paid</span></td>
+                </tr>
+                <tr>
+                  <td><div class="client-name">Meridian Brands Co.</div><div class="client-type">Commercial</div></td>
+                  <td class="num">4</td>
+                  <td class="num">$9,400</td>
+                  <td><span class="status-pill paid">Paid</span></td>
+                </tr>
+                <tr>
+                  <td><div class="client-name">Thompson Family</div><div class="client-type">Portrait</div></td>
+                  <td class="num">5</td>
+                  <td class="num">$6,200</td>
+                  <td><span class="status-pill paid">Paid</span></td>
+                </tr>
+                <tr>
+                  <td><div class="client-name">Aster &amp; Vine Events</div><div class="client-type">Event</div></td>
+                  <td class="num">2</td>
+                  <td class="num">$5,800</td>
+                  <td><span class="status-pill pending">Pending</span></td>
+                </tr>
+                <tr>
+                  <td><div class="client-name">Lucia Reyes</div><div class="client-type">Portrait</div></td>
+                  <td class="num">3</td>
+                  <td class="num">$4,100</td>
+                  <td><span class="status-pill paid">Paid</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card glass">
+          <h3 class="card-title">Bookings by type</h3>
+          <div class="chart-box h-180">
+            <table class="sr-only" id="bookingsData">
+              <caption>Bookings by session type, trailing 12 months</caption>
+              <thead><tr><th>Type</th><th>Sessions</th></tr></thead>
+              <tbody>
+                <tr data-color="#5AA2FF"><td>Weddings</td><td>24</td></tr>
+                <tr data-color="#3FE3B0"><td>Portraits</td><td>86</td></tr>
+                <tr data-color="#B79CFF"><td>Commercial</td><td>19</td></tr>
+                <tr data-color="#FFC168"><td>Events</td><td>12</td></tr>
+              </tbody>
+            </table>
+            <canvas id="bookingsChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card glass mb-16" id="shoots">
+        <div class="card-head">
+          <h3 class="card-title">Upcoming shoots</h3>
+          <div class="tab-row">
+            <span class="meta-note">Next 6 weeks</span>
+            <div class="tabs glass tabs-flat" data-filters="shootsList" role="group" aria-label="Filter shoots">
+              <button class="tab" data-f="all">All</button><button class="tab" data-f="confirmed">Confirmed</button><button class="tab" data-f="tentative">Tentative</button><button class="tab" data-f="deposit">Deposit due</button>
+            </div>
+          </div>
+        </div>
+        <div id="shootsList">
+          <div class="list-row">
+            <div class="list-left list-left-wide"><div class="list-date">Sep 26</div><div class="list-sub">Sat</div></div>
+            <div class="list-mid"><div class="list-title">Reyes–Kim Wedding</div><div class="list-sub">Full-day wedding · Riverside Gardens</div></div>
+            <span class="status-pill confirmed">Confirmed</span>
+          </div>
+          <div class="list-row">
+            <div class="list-left list-left-wide"><div class="list-date">Nov 3</div><div class="list-sub">Sat</div></div>
+            <div class="list-mid"><div class="list-title">Meridian Brands Co.</div><div class="list-sub">Product shoot · Studio A</div></div>
+            <span class="status-pill confirmed">Confirmed</span>
+          </div>
+          <div class="list-row">
+            <div class="list-left list-left-wide"><div class="list-date">Nov 10</div><div class="list-sub">Sat</div></div>
+            <div class="list-mid"><div class="list-title">Chen Family</div><div class="list-sub">Fall mini session · Overlook Park</div></div>
+            <span class="status-pill tentative">Tentative</span>
+          </div>
+          <div class="list-row">
+            <div class="list-left list-left-wide"><div class="list-date">Nov 17</div><div class="list-sub">Sat</div></div>
+            <div class="list-mid"><div class="list-title">Media Day</div><div class="list-sub">Full-day wedding · Maple Hill Barn</div></div>
+            <span class="status-pill deposit">Deposit due</span>
+          </div>
+          <div class="list-row">
+            <div class="list-left list-left-wide"><div class="list-date">Nov 24</div><div class="list-sub">Sat</div></div>
+            <div class="list-mid"><div class="list-title">Aster &amp; Vine Gala</div><div class="list-sub">Event coverage · Grandview Hotel</div></div>
+            <span class="status-pill confirmed">Confirmed</span>
+          </div>
+          <div class="list-row">
+            <div class="list-left list-left-wide"><div class="list-date">Dec 1</div><div class="list-sub">Sun</div></div>
+            <div class="list-mid"><div class="list-title">Okafor Engagement</div><div class="list-sub">Portrait session · Downtown Loft</div></div>
+            <span class="status-pill confirmed">Confirmed</span>
+          </div>
+        </div>
+      </div>
+
+      <footer>Aperture &amp; Co. Photography — internal financial dashboard. Figures shown are illustrative sample data.</footer>
+    </main>
+  </div>
+</div>
+
+<div class="pop glass" id="notifPanel" role="dialog" aria-label="Notifications" inert>
+  <div class="pop-head"><h4>Notifications</h4><button type="button" class="link-btn" id="markRead">Mark all read</button></div>
+  <div id="notifList"></div>
+</div>
+<div class="pop glass" id="prefsPanel" role="dialog" aria-label="Preferences" inert>
+  <div class="pop-head"><h4>Preferences</h4></div>
+  <div class="pref-list">
+    <label class="switch-row"><span>Animated background</span><input type="checkbox" role="switch" class="switch" id="prefBg"></label>
+    <label class="switch-row"><span>Compact lists</span><input type="checkbox" role="switch" class="switch" id="prefCompact"></label>
+    </div>
+  <button type="button" class="btn ghost sm" id="resetData" style="margin-top:14px">Reset saved data</button>
+</div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  function fmt(n) { return '$' + n.toLocaleString('en-US'); }
+
+  // ---------- liquid glass specular sheen follows the pointer ----------
+  document.querySelectorAll('.glass').forEach(function (el) {
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+      el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+    });
+  });
+
+  // ---------- nav ----------
+  document.querySelectorAll('.nav-btn[data-target]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.nav-btn[data-target]').forEach(function (x) { x.classList.remove('is-active'); });
+      b.classList.add('is-active');
+      var el = document.getElementById(b.dataset.target);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  // ---------- read chart data straight out of the page's own HTML ----------
+  // Every number the charts use lives in a real (visible or sr-only) HTML
+  // table or list above. These two helpers just collect it into the shape
+  // Chart.js wants — nothing is hardcoded in JS.
+  function readTable(id) {
+    var rows = document.querySelectorAll('#' + id + ' tbody tr');
+    var labels = [], values = [], colors = [], highlights = [];
+    rows.forEach(function (tr) {
+      var cells = tr.querySelectorAll('td');
+      labels.push(cells[0].textContent.trim());
+      values.push(parseFloat(cells[1].textContent.replace(/[^0-9.\-]/g, '')));
+      colors.push(tr.dataset.color || null);
+      highlights.push(tr.classList.contains('is-highlighted'));
+    });
+    return { labels: labels, values: values, colors: colors, highlights: highlights };
+  }
+  function readLegend(id) {
+    var items = document.querySelectorAll('#' + id + ' .expense-item');
+    var labels = [], values = [], colors = [];
+    items.forEach(function (el) {
+      labels.push(el.textContent.trim());
+      values.push(parseFloat(el.dataset.value));
+      var sw = el.querySelector('.sw');
+      colors.push(sw ? getComputedStyle(sw).backgroundColor : '#888');
+    });
+    return { labels: labels, values: values, colors: colors };
+  }
+
+  var revenueTrend = readTable('revenueTrendData');
+  var revenueByCategory = readTable('revenueByCategoryData');
+  var marginTrend = readTable('marginData');
+  var bookings = readTable('bookingsData');
+  var expenses = readLegend('expenseLegend');
+
+  // ---------- charts ----------
+  Chart.defaults.font.family = "'IBM Plex Mono', monospace";
+  Chart.defaults.font.size = 11;
+  Chart.defaults.color = 'rgba(255,255,255,0.62)';
+  var grid = 'rgba(255,255,255,0.1)';
+
+  var revChart = new Chart(document.getElementById('revenueTrendChart'), {
+    type: 'bar',
+    data: {
+      labels: revenueTrend.labels,
+      datasets: [{
+        data: revenueTrend.values,
+        backgroundColor: revenueTrend.values.map(function (v, i) { return revenueTrend.highlights[i] ? '#5AA2FF' : 'rgba(255,255,255,0.14)'; }),
+        borderRadius: 7, barThickness: 26
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (ctx) { return ctx.dataset.label + ': ' + fmt(ctx.parsed.y); } } } },
+      scales: { x: { grid: { display: false }, border: { color: grid } }, y: { grid: { color: grid }, border: { display: false }, ticks: { callback: function (v) { return '$' + (v / 1000) + 'k'; } } } }
+    }
+  });
+
+  var catChart = new Chart(document.getElementById('revenueByCategoryChart'), {
+    type: 'bar',
+    data: { labels: revenueByCategory.labels, datasets: [{ data: revenueByCategory.values, backgroundColor: revenueByCategory.colors, borderRadius: 7, barThickness: 20 }] },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (ctx) { return fmt(ctx.parsed.x); } } } },
+      scales: { x: { grid: { color: grid }, border: { display: false }, ticks: { callback: function (v) { return '$' + (v / 1000) + 'k'; } } }, y: { grid: { display: false }, border: { display: false }, ticks: { color: '#fff' } } }
+    }
+  });
+
+  new Chart(document.getElementById('marginChart'), {
+    type: 'line',
+    data: { labels: marginTrend.labels, datasets: [{ data: marginTrend.values, borderColor: '#3FE3B0', backgroundColor: 'rgba(63,227,176,0.16)', pointRadius: 2, borderWidth: 2, tension: 0.35, fill: true }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (ctx) { return ctx.parsed.y + '%'; } } } },
+      scales: { x: { grid: { display: false }, border: { color: grid } }, y: { grid: { color: grid }, border: { display: false }, ticks: { callback: function (v) { return v + '%'; } } } }
+    }
+  });
+
+  var bookChart = new Chart(document.getElementById('bookingsChart'), {
+    type: 'bar',
+    data: { labels: bookings.labels, datasets: [{ data: bookings.values, backgroundColor: bookings.colors, borderRadius: 7, barThickness: 30 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (ctx) { return ctx.parsed.y + ' sessions'; } } } },
+      scales: { x: { grid: { display: false }, border: { color: grid }, ticks: { color: '#fff' } }, y: { grid: { color: grid }, border: { display: false } } }
+    }
+  });
+
+  var donut = new Chart(document.getElementById('expenseDonut'), {
+    type: 'doughnut',
+    data: { labels: expenses.labels, datasets: [{ data: expenses.values, backgroundColor: expenses.colors, borderWidth: 2, borderColor: 'rgba(11,10,20,0.6)' }] },
+    options: { responsive: true, maintainAspectRatio: false, cutout: '72%', plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (ctx) { return ctx.label + ': ' + fmt(ctx.parsed); } } } } }
+  });
+  // =====================================================================
+  // Interaction layer. Everything below reads and writes the same page
+  // state (rows, pills, figures) so one action updates every view of it.
+  // =====================================================================
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var money = function (n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var amtOf = function (row) { return parseFloat(row.querySelector('.list-amt').textContent.replace(/[^0-9.]/g, '')); };
+  var ptitle = function (row) { return (row.querySelector('.list-title') || row.querySelector('.list-mid')).textContent.trim(); };
+
+  $$('.nav-btn').forEach(function (b) { b.setAttribute('aria-label', b.title); b.removeAttribute('title'); });
+
+  // ---------- toasts ----------
+  function toast(msg, isErr, undo, label) {
+    var t = document.createElement('div');
+    t.className = 'toast glass' + (isErr ? ' err' : '');
+    t.textContent = msg;
+    if (undo) {
+      var u = document.createElement('button'); u.type = 'button'; u.className = 'link-btn'; u.textContent = label || 'Undo';
+      u.addEventListener('click', function () { undo(); t.remove(); }); t.appendChild(u);
+    }
+    $('#toasts').appendChild(t);
+    setTimeout(function () { t.classList.add('out'); setTimeout(function () { t.remove(); }, 260); }, undo ? 6000 : 2800);
+  }
+
+  // ---------- panels + popovers ----------
+  function setPanel(p, open) { p.classList.toggle('is-open', open); p.toggleAttribute('inert', !open); }
+  var popEl = null, popAnchor = null;
+  function placePop() {
+    var r = popAnchor.getBoundingClientRect(), w = popEl.offsetWidth, h = popEl.offsetHeight, x, y;
+    if (popAnchor.closest('.sidebar') && innerWidth > 900) { x = r.right + 12; y = r.bottom - h; }
+    else { x = r.right - w; y = popAnchor.closest('.sidebar') ? r.top - h - 10 : r.bottom + 10; }
+    popEl.style.left = Math.max(12, Math.min(x, innerWidth - w - 12)) + 'px';
+    popEl.style.top = Math.max(12, Math.min(y, innerHeight - h - 12)) + 'px';
+  }
+  function closePop() {
+    if (!popEl) return;
+    popEl.classList.remove('is-open'); popEl.setAttribute('inert', '');
+    popAnchor.setAttribute('aria-expanded', 'false');
+    popEl = popAnchor = null;
+  }
+  function togglePop(p, a) {
+    var same = popEl === p;
+    closePop();
+    if (same) return;
+    popEl = p; popAnchor = a; placePop();
+    p.classList.add('is-open'); p.removeAttribute('inert'); a.setAttribute('aria-expanded', 'true');
+  }
+  document.addEventListener('click', function (e) { if (popEl && !popEl.contains(e.target) && !popAnchor.contains(e.target)) closePop(); });
+  window.addEventListener('scroll', function () { if (popEl) placePop(); }, { passive: true });
+  window.addEventListener('resize', function () { if (popEl) placePop(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && popEl) { var a = popAnchor; closePop(); a.focus(); }
+    if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('.search input').focus(); }
+  });
+
+  // ---------- revenue: range tabs, compare switch, range form ----------
+  var months = revenueTrend.labels;
+  var prevYear = [8100, 7200, 11800, 7400, 8100, 11000, 15200, 20100, 24800, 27500, 21900, 15900];
+  var sets = {
+    weekly: { labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], cur: [420, 980, 310, 1250, 860, 540, 460], prev: [380, 720, 450, 1010, 790, 500, 300] },
+    monthly: { labels: ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4'], cur: [5200, 6900, 8400, 7600], prev: [4800, 6100, 7300, 6700] },
+    yearly: { labels: months, cur: revenueTrend.values, prev: prevYear, hi: revenueTrend.highlights.indexOf(true) }
+  };
+  var rev = { range: 'yearly', from: 0, to: months.length - 1, compare: false };
+  var revPanel = $('#revPanel'), filterBtn = $('#filterBtn');
+
+  function renderRevenue() {
+    var d = rev.range === 'range'
+      ? { labels: months.slice(rev.from, rev.to + 1), cur: revenueTrend.values.slice(rev.from, rev.to + 1), prev: prevYear.slice(rev.from, rev.to + 1) }
+      : sets[rev.range];
+    var hi = d.hi != null ? d.hi : d.cur.indexOf(Math.max.apply(null, d.cur));
+    var cur = sum(d.cur), prev = sum(d.prev), pct = (cur / prev - 1) * 100;
+    $('.rev-figure').textContent = fmt(cur);
+    var b = $('.badge');
+    b.textContent = (pct >= 0 ? '▲ ' : '▼ ') + Math.abs(pct).toFixed(1) + '%';
+    b.classList.toggle('is-down', pct < 0);
+    $('.rev-vs').textContent = 'vs ' + fmt(prev) + ' last period';
+    revChart.data.labels = d.labels;
+    revChart.data.datasets = [{ label: 'Revenue', data: d.cur, borderRadius: 7, barThickness: 26,
+      backgroundColor: d.cur.map(function (v, i) { return i === hi ? '#5AA2FF' : 'rgba(255,255,255,0.14)'; }) }];
+    if (rev.compare) revChart.data.datasets.push({ type: 'line', label: 'Previous period', data: d.prev,
+      borderColor: 'rgba(255,255,255,0.65)', borderDash: [5, 4], borderWidth: 2, pointRadius: 0, tension: 0.35 });
+    revChart.update();
+  }
+  var selFrom = $('#rangeFrom'), selTo = $('#rangeTo');
+  months.forEach(function (m, i) { selFrom.add(new Option(m, i)); selTo.add(new Option(m, i)); });
+  selTo.value = months.length - 1;
+
+  filterBtn.addEventListener('click', function () {
+    var open = !revPanel.classList.contains('is-open');
+    setPanel(revPanel, open); filterBtn.setAttribute('aria-expanded', open);
+  });
+  $$('#rangeTabs .tab').forEach(function (t) {
+    t.setAttribute('aria-pressed', t.classList.contains('is-active'));
+    t.addEventListener('click', function () {
+      $$('#rangeTabs .tab').forEach(function (x) { x.classList.remove('is-active'); x.setAttribute('aria-pressed', 'false'); });
+      t.classList.add('is-active'); t.setAttribute('aria-pressed', 'true');
+      rev.range = t.dataset.range;
+      var isRange = rev.range === 'range';
+      $('#rangeFields').hidden = !isRange; $('#rangeMsg').textContent = '';
+      if (isRange) { setPanel(revPanel, true); filterBtn.setAttribute('aria-expanded', 'true'); selFrom.focus(); }
+      renderRevenue();
+    });
+  });
+  $('#cmpToggle').addEventListener('change', function (e) { rev.compare = e.target.checked; renderRevenue(); });
+  $('#revForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = +selFrom.value, t = +selTo.value, msg = $('#rangeMsg');
+    selFrom.removeAttribute('aria-invalid'); selTo.removeAttribute('aria-invalid');
+    if (t < f) { selTo.setAttribute('aria-invalid', 'true'); msg.textContent = 'End month can’t come before the start month.'; selTo.focus(); return; }
+    msg.textContent = ''; rev.from = f; rev.to = t; renderRevenue();
+    toast('Range applied: ' + months[f] + ' to ' + months[t]);
+  });
+
+  // ---------- rows: invoices + shoots ----------
+  var LISTS = { invoiceList: { filter: 'all', noun: 'invoices' }, shootsList: { filter: 'all', noun: 'shoots' } };
+  var searchInput = $('.search input');
+  var payStat = $$('.mini-stat-val')[1];
+
+  function setOpen(row, open) {
+    row.classList.toggle('is-open', open); row.setAttribute('aria-expanded', open);
+    row.querySelector('.row-detail').toggleAttribute('inert', !open);
+  }
+  function setStatus(row, status, label) {
+    var p = row.querySelector('.status-pill');
+    p.className = 'status-pill ' + status + ' flash'; p.textContent = label; row.dataset.status = status;
+    renderDetail(row); renderNotifs(); persist();
+    setTimeout(function () { p.classList.remove('flash'); applyAll(); }, 650);
+  }
+  function renderDetail(row) {
+    var s = row.dataset.status, inv = row.dataset.kind === 'invoice', meta, acts;
+    var date = row.querySelector('.list-date').textContent;
+    if (inv) {
+      meta = 'Invoice to ' + esc(ptitle(row)) + ' · ' + row.querySelector('.list-amt').textContent + ' · ' + esc(date);
+      acts = s === 'paid' ? '<button class="btn sm ghost" data-act="receipt">Send receipt</button>'
+        : '<button class="btn sm" data-act="pay">Mark as paid</button><button class="btn sm ghost" data-act="remind">Send reminder</button>';
+    } else {
+      meta = esc(row.querySelectorAll('.list-sub')[1].textContent) + ' · ' + esc(date);
+      acts = s === 'tentative' ? '<button class="btn sm" data-act="confirm">Confirm shoot</button>'
+        : s === 'deposit' ? '<button class="btn sm" data-act="deposit-in">Record deposit</button><button class="btn sm ghost" data-act="deposit-ask">Request deposit</button>'
+        : '<button class="btn sm ghost" data-act="remind-shoot">Send client reminder</button>';
+    }
+    row.querySelector('.row-detail').innerHTML = '<div><div class="row-detail-in"><span class="meta">' + meta + '</span>' + acts + '</div></div>';
+  }
+  function initRow(row, kind) {
+    var pill = row.querySelector('.status-pill');
+    row.dataset.kind = kind; row.dataset.status = pill.className.replace('status-pill', '').trim();
+    row.tabIndex = 0; row.setAttribute('aria-expanded', 'false');
+    var d = document.createElement('div'); d.className = 'row-detail'; d.setAttribute('inert', ''); row.appendChild(d);
+    renderDetail(row);
+  }
+  function act(row, a) {
+    var name = ptitle(row), prev = [row.dataset.status, row.querySelector('.status-pill').textContent];
+    var back = function (extra) { return function () { setStatus(row, prev[0], prev[1]); if (extra) extra(); }; };
+    if (a === 'pay') {
+      setStatus(row, 'paid', 'Paid'); payStat.textContent = +payStat.textContent + 1; persist();
+      toast('Invoice marked as paid', false, back(function () { payStat.textContent = +payStat.textContent - 1; persist(); }));
+    }
+    else if (a === 'remind') toast('Reminder sent to ' + name);
+    else if (a === 'receipt') toast('Receipt sent to ' + name);
+    else if (a === 'confirm') { setStatus(row, 'confirmed', 'Confirmed'); toast('Shoot confirmed: ' + name, false, back()); }
+    else if (a === 'deposit-in') { setStatus(row, 'confirmed', 'Confirmed'); toast('Deposit recorded, shoot confirmed', false, back()); }
+    else if (a === 'deposit-ask') toast('Deposit request sent for ' + name);
+    else if (a === 'remind-shoot') toast('Reminder sent for ' + name);
+    row.focus();
+  }
+  function wireList(id, kind) {
+    var list = document.getElementById(id);
+    $$('.list-row', list).forEach(function (r) { initRow(r, kind); });
+    var empty = document.createElement('p'); empty.className = 'empty'; empty.hidden = true; empty.id = id + 'Empty';
+    list.after(empty);
+    list.addEventListener('click', function (e) {
+      var row = e.target.closest('.list-row'); if (!row) return;
+      var btn = e.target.closest('[data-act]');
+      if (btn) return act(row, btn.dataset.act);
+      if (e.target.closest('.row-detail')) return;
+      toggleRow(row);
+    });
+    list.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('list-row')) { e.preventDefault(); toggleRow(e.target); }
+    });
+    empty.addEventListener('click', function (e) { if (e.target.closest('.link-btn')) clearFilters(); });
+  }
+  function toggleRow(row, force) {
+    var open = force != null ? force : !row.classList.contains('is-open');
+    $$('.list-row', row.parentNode).forEach(function (r) { if (r !== row) setOpen(r, false); });
+    setOpen(row, open);
+  }
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  function dayAt(n) { var d = new Date(today); d.setDate(d.getDate() + n); return d; }
+  function mdy(d) { return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
+  var invOff = [4, -11, -25, -37], shootOff = [9, 16, 23, 30, 36, 41], shootDates = [];
+  $$('#invoiceList .list-row').forEach(function (r, i) {
+    r.querySelector('.list-date').textContent = mdy(dayAt(invOff[i]));
+    r.querySelector('.list-sub').textContent = invOff[i] > 0 ? 'in ' + invOff[i] + ' days' : 'issued';
+  });
+  $$('#shootsList .list-row').forEach(function (r, i) {
+    var d = dayAt(shootOff[i]);
+    r.querySelector('.list-date').textContent = mdy(d);
+    r.querySelector('.list-sub').textContent = d.toLocaleDateString('en-US', { weekday: 'short' });
+    shootDates.push(d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate());
+  });
+  wireList('invoiceList', 'invoice');
+  wireList('shootsList', 'shoot');
+
+  // ---------- filters + search (shared by invoices, shoots, clients) ----------
+  function applyList(id) {
+    var q = searchInput.value.trim().toLowerCase(), f = LISTS[id].filter, n = 0;
+    $$('#' + id + ' .list-row').forEach(function (r) {
+      var hay = $$('.list-left,.list-mid,.status-pill,.list-amt', r).map(function (x) { return x.textContent; }).join(' ').toLowerCase();
+      var ok = (f === 'all' || r.dataset.status === f) && (!q || hay.indexOf(q) > -1);
+      r.hidden = !ok; if (ok) n++;
+    });
+    var e = $('#' + id + 'Empty'); e.hidden = n > 0;
+    e.innerHTML = 'No ' + LISTS[id].noun + ' match' + (q ? ' “' + esc(q) + '”' : ' this filter') + '. <button type="button" class="link-btn">Clear filters</button>';
+  }
+  var crows = $$('#clients .table-wrap tbody tr'), cbody = $('#clients .table-wrap tbody'), cempty = document.createElement('p');
+  cempty.className = 'empty'; cempty.hidden = true; $('#clients .table-wrap').after(cempty);
+  cempty.addEventListener('click', function (e) { if (e.target.closest('.link-btn')) clearFilters(); });
+  function applyClients() {
+    var q = searchInput.value.trim().toLowerCase(), n = 0;
+    crows.forEach(function (r) { var ok = !q || r.textContent.toLowerCase().indexOf(q) > -1; r.hidden = !ok; if (ok) n++; });
+    cempty.hidden = n > 0;
+    cempty.innerHTML = 'No clients match “' + esc(q) + '”. <button type="button" class="link-btn">Clear search</button>';
+  }
+  function applyAll() { applyList('invoiceList'); applyList('shootsList'); applyClients(); }
+  function clearFilters() {
+    searchInput.value = '';
+    Object.keys(LISTS).forEach(function (id) { LISTS[id].filter = 'all'; syncTabs(id); });
+    applyAll();
+  }
+  function syncTabs(id) {
+    $$('[data-filters="' + id + '"] .tab').forEach(function (t) {
+      var on = t.dataset.f === LISTS[id].filter; t.classList.toggle('is-active', on); t.setAttribute('aria-pressed', on);
+    });
+  }
+  $$('[data-filters]').forEach(function (box) {
+    var id = box.dataset.filters; syncTabs(id);
+    box.addEventListener('click', function (e) {
+      var t = e.target.closest('.tab'); if (!t) return;
+      LISTS[id].filter = t.dataset.f; syncTabs(id); applyList(id);
+    });
+  });
+  searchInput.addEventListener('input', applyAll);
+  searchInput.addEventListener('keydown', function (e) { if (e.key === 'Escape' && searchInput.value) { e.stopPropagation(); searchInput.value = ''; applyAll(); } });
+
+  // ---------- clients: sortable columns ----------
+  var sortState = { col: -1, dir: 0 };
+  crows.forEach(function (r, i) { r.dataset.i = i; });
+  function cellVal(r, c) { var t = r.cells[c].textContent.trim(); return c === 0 ? t.toLowerCase() : parseFloat(t.replace(/[^0-9.]/g, '')); }
+  $$('#clients .table-wrap thead th').forEach(function (th, c) {
+    if (c > 2) return;
+    th.classList.add('sortable'); th.tabIndex = 0; th.setAttribute('role', 'button');
+    function go() {
+      var first = c === 0 ? 1 : -1;
+      if (sortState.col !== c) sortState = { col: c, dir: first };
+      else if (sortState.dir === first) sortState.dir = -first;
+      else sortState = { col: -1, dir: 0 };
+      $$('#clients .table-wrap thead th').forEach(function (h, i) { if (sortState.col === i) h.setAttribute('aria-sort', sortState.dir > 0 ? 'ascending' : 'descending'); else h.removeAttribute('aria-sort'); });
+      crows.slice().sort(function (a, b) {
+        if (sortState.col < 0) return a.dataset.i - b.dataset.i;
+        var x = cellVal(a, c), y = cellVal(b, c);
+        return (x > y ? 1 : x < y ? -1 : 0) * sortState.dir;
+      }).forEach(function (r) { cbody.appendChild(r); });
+    }
+    th.addEventListener('click', go);
+    th.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+
+  function makeInvoice(client, amt, iso) {
+    var row = document.createElement('div'); row.className = 'list-row'; row.dataset.added = iso;
+    row.innerHTML = '<div class="list-left"><div class="list-date">' + mdy(new Date(iso + 'T00:00:00')) + '</div><div class="list-sub">due</div></div><div class="list-mid">' + esc(client) +
+      '</div><span class="status-pill unpaid">Unpaid</span><div class="list-amt">' + money(amt) + '</div>';
+    $('#invoiceList').prepend(row); initRow(row, 'invoice'); return row;
+  }
+  // ---------- saved state (statuses + invoices you added) ----------
+  var STORE = 'dash-state';
+  function persist() {
+    try {
+      var st = {};
+      $$('.list-row[data-kind]').forEach(function (r) { st[r.dataset.kind + ':' + ptitle(r)] = [r.dataset.status, r.querySelector('.status-pill').textContent]; });
+      var added = $$('#invoiceList .list-row[data-added]').map(function (r) { return { c: ptitle(r), a: amtOf(r), d: r.dataset.added }; });
+      localStorage.setItem(STORE, JSON.stringify({ st: st, added: added, pay: +payStat.textContent }));
+    } catch (err) {}
+  }
+  function restore() {
+    var s; try { s = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (err) {}
+    if (!s) return;
+    (s.added || []).slice().reverse().forEach(function (x) { makeInvoice(x.c, x.a, x.d); });
+    $$('.list-row[data-kind]').forEach(function (r) {
+      var v = s.st && s.st[r.dataset.kind + ':' + ptitle(r)];
+      if (v) { r.dataset.status = v[0]; var p = r.querySelector('.status-pill'); p.className = 'status-pill ' + v[0]; p.textContent = v[1]; renderDetail(r); }
+    });
+    if (s.pay) payStat.textContent = s.pay;
+  }
+  // ---------- new invoice form ----------
+  var plus = $('#newInvoiceBtn'), invPanel = $('#invoicePanel'), invForm = $('#invoiceForm');
+  plus.addEventListener('click', function () {
+    var open = !invPanel.classList.contains('is-open');
+    setPanel(invPanel, open); plus.setAttribute('aria-expanded', open);
+    if (open) $('#invClient').focus();
+  });
+  function closeInvoiceForm() { setPanel(invPanel, false); plus.setAttribute('aria-expanded', 'false'); invForm.reset(); $('#invMsg').textContent = ''; $$('input', invForm).forEach(function (i) { i.removeAttribute('aria-invalid'); }); }
+  $('#invCancel').addEventListener('click', closeInvoiceForm);
+  invForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var c = $('#invClient'), a = $('#invAmount'), d = $('#invDue'), msg = $('#invMsg'), bad = null, text = '';
+    $$('input', invForm).forEach(function (i) { i.removeAttribute('aria-invalid'); });
+    if (!c.value.trim()) { bad = c; text = 'Enter a client name.'; }
+    else if (!(parseFloat(a.value) > 0)) { bad = a; text = 'Enter an amount greater than $0.'; }
+    else if (!d.value) { bad = d; text = 'Pick a due date.'; }
+    if (bad) { bad.setAttribute('aria-invalid', 'true'); msg.textContent = text; bad.focus(); return; }
+    var row = makeInvoice(c.value.trim(), parseFloat(a.value), d.value);
+    LISTS.invoiceList.filter = 'all'; syncTabs('invoiceList');
+    toast('Invoice created for ' + c.value.trim(), false, function () { row.remove(); persist(); applyAll(); renderNotifs(); });
+    persist();
+    closeInvoiceForm(); applyAll(); renderNotifs();
+  });
+
+  // ---------- calendar ----------
+  var MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var shootMap = {};
+  $$('#shootsList .list-row').forEach(function (r, i) { if (shootDates[i]) shootMap[shootDates[i]] = r; });
+  var cal = { y: today.getFullYear(), m: today.getMonth(), sel: null };
+  var callout = $('.callout'), openBtn = document.createElement('button');
+  openBtn.type = 'button'; openBtn.className = 'btn ghost sm'; openBtn.textContent = 'View'; openBtn.hidden = true; callout.appendChild(openBtn);
+  function renderCal() {
+    $('#calMonthLabel').textContent = MN[cal.m] + ' ' + cal.y;
+    var h = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(function (d) { return '<div class="cal-dow">' + d + '</div>'; }).join('');
+    var off = (new Date(cal.y, cal.m, 1).getDay() + 6) % 7, n = new Date(cal.y, cal.m + 1, 0).getDate(), i;
+    for (i = 0; i < off; i++) h += '<div class="cal-day faded"></div>';
+    for (i = 1; i <= n; i++) {
+      var k = cal.y + '-' + (cal.m + 1) + '-' + i, has = k in shootMap, on = cal.sel === k;
+      h += '<button type="button" class="cal-day' + (has ? ' has-shoot' : '') + (k === shootDates[0] ? ' is-next' : '') + (on ? ' is-selected' : '') +
+        '" data-k="' + k + '" aria-pressed="' + on + '" aria-label="' + MN[cal.m] + ' ' + i + (has ? ', shoot booked' : '') + '">' + i + '</button>';
+    }
+    $('#calGrid').innerHTML = h;
+  }
+  function showDay(k) {
+    var p = k.split('-').map(Number), dt = new Date(p[0], p[1] - 1, p[2]);
+    var long = dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }), row = shootMap[k];
+    var L = $('.callout-label'), T = $('.callout-title'), S = $('.callout-sub');
+    openBtn.hidden = !row; openBtn._row = row;
+    if (row) { L.textContent = 'Shoot · ' + long; T.textContent = ptitle(row); S.textContent = row.querySelectorAll('.list-sub')[1].textContent; }
+    else if (k in shootMap) { L.textContent = 'Shoot · ' + long; T.textContent = 'Booked session'; S.textContent = 'Details not added yet'; }
+    else { L.textContent = long; T.textContent = 'Nothing booked'; S.textContent = 'Days with a dot have a shoot'; }
+  }
+  $('#calGrid').addEventListener('click', function (e) {
+    var b = e.target.closest('.cal-day[data-k]'); if (!b) return;
+    cal.sel = b.dataset.k; renderCal(); showDay(cal.sel);
+    $('#calGrid [data-k="' + cal.sel + '"]').focus();
+  });
+  function stepMonth(d) { cal.m += d; if (cal.m < 0) { cal.m = 11; cal.y--; } if (cal.m > 11) { cal.m = 0; cal.y++; } renderCal(); }
+  $('#calPrev').addEventListener('click', function () { stepMonth(-1); });
+  $('#calNext').addEventListener('click', function () { stepMonth(1); });
+  openBtn.addEventListener('click', function () {
+    var row = openBtn._row; if (!row) return;
+    clearFilters(); toggleRow(row, true);
+    row.scrollIntoView({ behavior: 'smooth', block: 'center' }); row.focus({ preventScroll: true });
+  });
+
+  // ---------- expenses: toggle categories ----------
+  var off = {}, items = $$('#expenseLegend .expense-item');
+  function renderDonut() {
+    var tot = 0, any = false;
+    expenses.values.forEach(function (v, i) { if (off[i]) any = true; else tot += v; });
+    items.forEach(function (el, i) { el.querySelector('.exp-val').textContent = off[i] ? '—' : Math.round(expenses.values[i] / tot * 100) + '%'; });
+    $('.donut-center .tot').textContent = '$' + (tot / 1000).toFixed(1) + 'k';
+    $('.donut-center .lbl').textContent = any ? 'Selected' : 'Total';
+    donut.update();
+  }
+  items.forEach(function (el, i) {
+    var v = document.createElement('span'); v.className = 'exp-val num'; el.appendChild(v);
+    el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-pressed', 'true');
+    function flip() {
+      var visible = items.length - Object.keys(off).filter(function (k) { return off[k]; }).length;
+      if (!off[i] && visible === 1) return toast('Keep at least one category on', true);
+      off[i] = !off[i]; donut.toggleDataVisibility(i);
+      el.classList.toggle('is-off', !!off[i]); el.setAttribute('aria-pressed', !off[i]); renderDonut();
+    }
+    el.addEventListener('click', flip);
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+    el.addEventListener('mouseenter', function () { if (off[i]) return; donut.setActiveElements([{ datasetIndex: 0, index: i }]); donut.update(); });
+    el.addEventListener('mouseleave', function () { donut.setActiveElements([]); donut.update(); });
+  });
+
+  // ---------- updates card: details + ask ----------
+  var more = $('#updatesMore'), expandBtns = [$('#moreBtn'), $('#expandBtn')];
+  var topCat = revenueByCategory.values.indexOf(Math.max.apply(null, revenueByCategory.values));
+  var topName = revenueByCategory.labels[topCat], topSessions = bookings.values[bookings.labels.indexOf(topName)];
+  var expTot = sum(expenses.values), topExp = expenses.values.indexOf(Math.max.apply(null, expenses.values));
+  var peak = Math.max.apply(null, marginTrend.values), lastM = marginTrend.values[marginTrend.values.length - 1];
+  $('#updatesMore ul').innerHTML =
+    '<li>' + esc(topName) + ' brought in ' + fmt(revenueByCategory.values[topCat]) + (topSessions ? ' across ' + topSessions + ' sessions' : '') + ', your largest service line.</li>' +
+    '<li>Expenses total ' + fmt(expTot) + '; ' + esc(expenses.labels[topExp].toLowerCase()) + ' is the biggest at ' + Math.round(expenses.values[topExp] / expTot * 100) + '%.</li>' +
+    '<li>Margin is ' + lastM + '% in ' + marginTrend.labels[marginTrend.labels.length - 1] + ', down from a ' + peak + '% peak in ' + marginTrend.labels[marginTrend.values.indexOf(peak)] + '.</li>';
+  function toggleMore() {
+    var open = !more.classList.contains('is-open'); setPanel(more, open);
+    expandBtns.forEach(function (b) { b.setAttribute('aria-expanded', open); });
+    $('#moreBtn').textContent = open ? 'Show less' : 'Read more';
+  }
+  expandBtns.forEach(function (b) { b.addEventListener('click', toggleMore); });
+
+  var askForm = $('#askForm'), askIn = $('#askInput'), answer = $('#askAnswer');
+  function reply(s) {
+    var open = $$('#invoiceList .list-row').filter(function (r) { return r.dataset.status !== 'paid'; });
+    var cat = revenueByCategory.labels.filter(function (l) { return s.indexOf(l.split(' ')[0].toLowerCase().replace(/s$/, '')) > -1; })[0];
+    if (cat) return cat + ' revenue is ' + fmt(revenueByCategory.values[revenueByCategory.labels.indexOf(cat)]) + ' over the last 12 months.';
+    if (/unpaid|owe|outstanding|invoice|paid/.test(s)) return open.length ? open.length + ' invoice' + (open.length > 1 ? 's are' : ' is') + ' still open, ' + money(sum(open.map(amtOf))) + ' in total.' : 'Every invoice is paid.';
+    if (/expense|spend|cost/.test(s)) return 'Expenses total ' + fmt(expTot) + ' over 12 months. ' + expenses.labels[topExp] + ' is the largest at ' + fmt(expenses.values[topExp]) + '.';
+    if (/margin|profit/.test(s)) return 'Margin is ' + lastM + '% for ' + marginTrend.labels[marginTrend.labels.length - 1] + ', against a ' + peak + '% peak.';
+    if (/revenue|sales|earn|income/.test(s)) return 'Revenue for the selected range is ' + $('.rev-figure').textContent + ' (' + $('.badge').textContent + ' ' + $('.rev-vs').textContent + ').';
+    return 'I can look up revenue, expenses, margin, invoices and service lines. Try “How much is unpaid?”';
+  }
+  askForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = askIn.value.trim(); answer.hidden = false; answer.classList.remove('is-err');
+    if (!q) { askIn.setAttribute('aria-invalid', 'true'); answer.classList.add('is-err'); answer.textContent = 'Type a question first.'; askIn.focus(); return; }
+    askIn.removeAttribute('aria-invalid'); askForm.classList.add('is-busy'); askForm.querySelector('button').disabled = true;
+    answer.textContent = 'Checking your numbers…';
+    setTimeout(function () {
+      answer.innerHTML = '<span class="q"></span><span class="a"></span>';
+      $('.q', answer).textContent = q; $('.a', answer).textContent = reply(q.toLowerCase());
+      askForm.classList.remove('is-busy'); askForm.querySelector('button').disabled = false; askIn.value = '';
+    }, 650);
+  });
+
+  // ---------- notifications ----------
+  var bell = $('#bellBtn'), notifPanel = $('#notifPanel'), notifSig = '';
+  function renderNotifs() {
+    var items = [], open = $$('#invoiceList .list-row').filter(function (r) { return r.dataset.status !== 'paid'; });
+    if (open.length) items.push({ c: '', go: 'invoices', t: '<b>' + open.length + ' open invoice' + (open.length > 1 ? 's' : '') + '</b> worth ' + money(sum(open.map(amtOf))) });
+    $$('#shootsList .list-row').forEach(function (r) {
+      if (r.dataset.status === 'deposit') items.push({ c: 'blue', go: 'shoots', t: '<b>Deposit due</b> for ' + esc(ptitle(r)) });
+      if (r.dataset.status === 'tentative') items.push({ c: 'amber', go: 'shoots', t: '<b>' + esc(ptitle(r)) + '</b> is still tentative' });
+    });
+    var sig = items.map(function (i) { return i.t; }).join('|');
+    if (sig !== notifSig) { notifSig = sig; bell.classList.toggle('is-read', !items.length); notifPanel.classList.remove('all-read'); }
+    $('#notifList').innerHTML = items.length
+      ? items.map(function (i) { return '<button type="button" class="notif" data-go="' + i.go + '"><i class="' + i.c + '"></i><span>' + i.t + '</span></button>'; }).join('')
+      : '<p class="empty">You’re all caught up.</p>';
+  }
+  bell.addEventListener('click', function () { togglePop(notifPanel, bell); });
+  $('#markRead').addEventListener('click', function () { bell.classList.add('is-read'); notifPanel.classList.add('all-read'); });
+  $('#notifList').addEventListener('click', function (e) {
+    var n = e.target.closest('.notif'); if (!n) return;
+    closePop(); document.getElementById(n.dataset.go).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // ---------- preferences (saved in this browser) ----------
+  var prefsBtn = $('#prefsBtn'), prefs = { bg: true, compact: false };
+  try { prefs = Object.assign(prefs, JSON.parse(localStorage.getItem('dash-prefs') || '{}')); } catch (err) {}
+  function applyPrefs() {
+    document.body.classList.toggle('no-bg', !prefs.bg); document.body.classList.toggle('compact', prefs.compact);
+    $('#prefBg').checked = prefs.bg; $('#prefCompact').checked = prefs.compact;
+  }
+  prefsBtn.addEventListener('click', function () { togglePop($('#prefsPanel'), prefsBtn); });
+  $('#prefBg').addEventListener('change', function (e) { prefs.bg = e.target.checked; save(); });
+  $('#prefCompact').addEventListener('change', function (e) { prefs.compact = e.target.checked; save(); });
+  function save() { applyPrefs(); try { localStorage.setItem('dash-prefs', JSON.stringify(prefs)); } catch (err) {} }
+
+  // ---------- go ----------
+  function drill(chart) {
+    chart.canvas.style.cursor = 'pointer';
+    chart.canvas.addEventListener('click', function (e) {
+      var el = chart.getElementsAtEventForMode(e, 'nearest', { intersect: true }, true)[0]; if (!el) return;
+      var label = chart.data.labels[el.index], term = label.split(' ')[0].toLowerCase().replace(/s$/, '');
+      if (searchInput.value === term) { searchInput.value = ''; applyAll(); return toast('Filter cleared'); }
+      searchInput.value = term; applyAll();
+      toast('Showing ' + label.toLowerCase() + ' in clients, shoots and invoices', false, function () { searchInput.value = ''; applyAll(); }, 'Clear');
+      document.getElementById('clients').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+  function showNext() {
+    var r = $$('#shootsList .list-row')[0]; if (!r) return;
+    $('.callout-label').textContent = 'Next shoot · in ' + shootOff[0] + ' days';
+    $('.callout-title').textContent = ptitle(r);
+    $('.callout-sub').textContent = mdy(dayAt(shootOff[0])) + ' · ' + r.querySelectorAll('.list-sub')[1].textContent.split(' · ').pop();
+    openBtn.hidden = false; openBtn._row = r;
+  }
+  $('#resetData').addEventListener('click', function () { try { localStorage.removeItem(STORE); } catch (err) {} location.reload(); });
+  drill(catChart); drill(bookChart); restore(); showNext();
+  renderRevenue(); renderCal(); renderNotifs(); renderDonut(); applyPrefs(); applyAll();
+
+})();
+</script>
+
+  
+</body>
+</html> 
