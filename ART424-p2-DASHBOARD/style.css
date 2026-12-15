@@ -290,7 +290,6 @@
 
  /*
    05 · LAYOUT
-   Page frame, app shell grid, content rows and chart heights.
   */
 
  main {
@@ -373,14 +372,19 @@
    margin-bottom: var(--space-6);
  }
 
- footer {
-   position: relative;
-   z-index: 2;
-   text-align: center;
-   padding: 18px 0 6px;
-   color: var(--text-faint);
-   font-size: var(--fs-xs);
- }
+footer {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+  padding: 0;
+  margin-top: 4px;
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+}
+
+.topbar-title {
+  min-width: 0;
+}
 
  .row-detail-in {
    display: flex;
