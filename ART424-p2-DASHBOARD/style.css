@@ -2034,3 +2034,99 @@ CARD */
      transform: translateY(8px);
    }
  }
+
+ /*  Top clients table: column spacing fix */
+
+#clients table {
+  table-layout: fixed;
+  min-width: 460px;
+}
+
+#clients th,
+#clients td {
+  padding-left: var(--space-4, 16px);
+  padding-right: var(--space-4, 16px);
+}
+
+#clients th:first-child,
+#clients td:first-child {
+  padding-left: 0;
+  width: 42%;
+}
+
+#clients th:last-child,
+#clients td:last-child {
+  padding-right: 0;
+  width: 24%;
+}
+
+/* numeric columns line up on the right edge */
+#clients th.num,
+#clients td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  width: 17%;
+  white-space: nowrap;
+}
+
+/* extra breathing room between Revenue and Status */
+#clients th.num:nth-child(3),
+#clients td.num:nth-child(3) {
+  padding-right: var(--space-6, 32px);
+}
+
+#clients th {
+  white-space: nowrap;
+}
+
+/*
+   Invoice card is messing e up i can't get the icon the work properly { ai hhelped with stopping it from breaking }
+   ========================================================================== */
+
+
+html {
+  scrollbar-gutter: stable;
+}
+
+#invoiceList .list-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto 84px;
+  column-gap: 10px;
+  row-gap: 0;
+  align-items: center;
+}
+
+#invoiceList .list-left {
+  min-width: 0;
+}
+
+#invoiceList .list-mid {
+  padding: 0;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#invoiceList .status-pill {
+  justify-self: end;
+}
+
+#invoiceList .list-amt {
+  text-align: right;
+}
+
+#invoiceList .row-detail {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+#invoices > .tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  overflow: visible;
+}
+
+#invoices > .tabs .tab {
+  text-align: center;
+  padding: 0 var(--space-2);
+}
